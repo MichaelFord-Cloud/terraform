@@ -1,21 +1,9 @@
 locals {
-    project_name = "my-tf-project"   
+    project_name = "aws_ec2"
+    environment = "development"
+    region = "us-east-1a"
+    owner = "aws"
+
+    application = "${local.project_name}-${local.evironment}-${local.region}-${local.owner}"
 }
 
-output "project_name" {
-    local.project_name 
-}
-
-locals {
-    environment = "dev"
-}
-
-output "project_name" {
-    local.environment
-    local.region
-    local.instance_type
-}
-
-#reuse defined values. 
-#you can reuse values that are defining. 
-#you can reuse values that are defined. you can reuse defined values.
