@@ -1,8 +1,16 @@
 locals {
-  project_name = "ecommerce"
-  environment = "dev"
-  region = "ukshotters"
-  name = "michael"
+  environments = ["staging", "dev", "prod", "test"]
 
-  deployment_name = "server ${local.project_name}-${local.environment}-${local.name}-${local.region}"
+
+  environment_count = length(local.environments)
+  
 }
+
+
+output "environment_count" {
+  value = local.environment_count
+}
+
+
+
+# length returns the number of elements in a string
